@@ -1,0 +1,79 @@
+1) REPRESENTATION OF NULL VALUES IN THE DATA:
+In Pandas, missing data occurs when some values are missing or not collected properly and these missing values are represented as:
+
+None: A Python object used to represent missing values in object-type arrays.
+NaN: A special floating-point value from NumPy which is recognized by all systems that use IEEE floating-point standards.
+
+2)CHECKING FOR NULL VALUES:
+a)using isnull():isnull() returns a DataFrame of Boolean value where True represents missing data (NaN). 
+                 This is simple if we want to find and fill missing data in a dataset.
+b)using isna():isna() returns a DataFrame of Boolean values where True indicates missing data (NaN).
+               It is used to detect missing values just like isnull().
+c)using notnull():notnull() function returns a DataFrame with Boolean values where True indicates non-missing (valid) data. 
+                  This function is useful when we want to focus only on the rows that have valid, non-missing values.
+
+We can also visualize the missing the data using graphs. We use the package called "missingno" to find the missingness in the data.
+We use import missingno as msno to import the package.
+
+a)msno.bar(dataset_var):The bar chart gives a quick graphical overview of the completeness of the dataset.
+b)msno.matrix(dataset_var):The msno.matrix nullity matrix is a data-dense display which lets you quickly visually pick out patterns in data completion.
+c)Missingno package also works with sorted
+sorted=train.sort_values('Age')
+msno.matrix(sorted)
+
+3)REASONS FOR MISSING VALUES:
+a)Missing Completely at Random (MCAR):This means data is missing for no reason. Nothing in your dataset explains why it's missing.
+Example:
+Imagine you are collecting survey data, and someone accidentally skips a question because the page got torn.
+This missing value has nothing to do with the person's age, income, gender, or the question itself.
+Key point:If you throw away the missing rows, your data will still be unbiased.
+
+b)Missing at Random (MAR):Data is missing for a reason, but the reason is related to other columns, not the column that is missing.
+Example:
+You are collecting data on salary, and some people do not report their salary.
+But suppose you notice:Younger people skip salary more, older people usually fill it.
+So missingness in salary depends on age (a different column). If you know the age, you can explain why salary is missing.
+Key point:The missingness is not random, but it can be explained using other variables.
+
+c)Missing Not at Random (MNAR):The reason for missing data depends on the actual missing value itself.Even if you use other variables, you cannot fully explain why it's missing.
+Example:
+You are asking people their weight.People who have very high weight feel shy and skip the question.People with low weight may also skip because they feel embarrassed.
+So the missingness depends on the actual value of weight (which we don't have).
+Another example:
+You ask people their income.Very high-income people hide it, very low-income people also hide it. Missingness depends on income itself, the actual value that is missing.
+Key point: Missingness is related to the value that is missing and we cannot predict it using other columns.
+
+4)HOW TO FIND THE REASON:
+We can use missingno paackage to find the reason behind the missing value.
+a)msno.matrix(train)
+b)msno.heatmap(train)
+c)msno.dendrogram(train)
+
+To visualize this using a dataset refer to the source of learning: https://www.kaggle.com/code/parulpandey/a-guide-to-handling-missing-values-in-python
+
+5)TREATINNG MISSING VALUES:
+a) Using fillna(): fillna() used to replace missing values (NaN) with a given value.
+--> Fill with Previous Value (Forward Fill):The pad method is used to fill missing values with the previous value.
+-->ill with Next Value (Backward Fill):The bfill function is used to fill it with the next value.
+--> Fill NaN Values with any other str you want: 
+    Example:d["Gender"].fillna('No Gender', inplace = True) 
+    
+b)Using replace():Use replace() function to replace NaN values with a specific value.
+
+c)Deletion: Deletion means to delete the missing values from a dataset. This is however not recommended as it might result in loss of information from the dataset. We should only delete the missing values from a dataset if their proportion is very small. Deletions are further of three types:
+-->Parwise Deletion: It is used when values are missing completely at random i.e MCAR. During Pairwise deletion, only the missing values are deleted. All operations in pandas like mean,sum etc intrinsically skip missing values.
+-->Listwise Deletion/ Dropping rows: During Listwise deletion, complete rows(which contain the missing values) are deleted. As a result, it is also called Complete Case deletion. Like Pairwise deletion, listwise deletions are also only used for MCAR values. .A major diadvantage of Listwise deletion is that a major chunk of data and hence a lot of information is lost. Hence, it is advisable to use it only when the number of missing values is very small.
+-->Dropping complete columns: If a column contains a lot of missing values, say more than 80%, and the feature is not significant, you might want to delete that feature. However, again, it is not a good methodology to delete data.
+
+d)Imputation refers to replacing missing data with substituted values.There are a lot of ways in which the missing values can be imputed depending upon the nature of the problem and data. Dependng upon the nature of the problem, imputation techniques can be broadly they can be classified as follows:
+-->Imputating with a constant value
+-->Imputation using the statistics (mean, median or most frequent) of each column in which the missing values are located
+For this we shall use the The SimpleImputer class from sklearn.
+---->Imputation using Linear method:Linear interpolation is an imputation technique that assumes a linear relationship between data points and utilises non-missing values from   adjacent data points to compute a value for a missing data point.
+---->Imputation using nearest neighbor method:The KNNImputer class provides imputation for filling in missing values using the k-Nearest Neighbors approach.Each missing feature is imputed using values from n_neighbors nearest neighbors that have a value for the feature. The feature of the neighbors are averaged uniformly or weighted by distance to each neighbor.
+---->Imputation using multivariate feature imputation:A strategy for imputing missing values by modeling each feature with missing values as a function of other features in a round-robin fashion. It performns multiple regressions over random sample ofthe data, then takes the average ofthe multiple regression values and uses that value to impute the missing value.
+
+6)ALGORITHMS THAT HANDLE MISSING VALUES WITHOUT PREPROCESSING:
+Some algprithms like XGBoost and LightGBM can handle missing values without any preprocessing, by supplying relevant parameters.
+
+
